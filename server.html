@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <body>
+
+    <h3>Upload an Image</h3>
+    
+    <form id="uploadForm" action="/upload" method="POST" enctype="multipart/form-data">
+      <input type="file" name="image">
+      <button type="submit">Upload Image</button>
+    </form>
+
+    <br>
+
+    <!-- Preview of uploaded image -->
+    <img id="preview" src="" style="width:100px; display:none;">
+
+    <script>
+      const form = document.getElementById('uploadForm');
+      const preview = document.getElementById('preview');
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();  // stop the page from reloading
+
+        const formData = new FormData(form);
+
+        // Upload the file
+        const response = await fetch('/upload', {
+          method: 'POST',
+          body: formData
+        });
+
+        // Server returns the URL of the uploaded image
+        const imageURL = await response.text();
+
+        // Show the image on the page
+        preview.src = imageURL;
+        preview.style.display = "block";
+      });
+    </script>
+
+  </body>
+</html>
